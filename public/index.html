@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mail — Resend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <h1 class="logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          Mail
+        </h1>
+        <p class="tagline">Powered by Resend</p>
+      </div>
+      <button type="button" class="btn btn-ghost btn-icon" id="btnSettings" aria-label="Settings" title="Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="inbox">Inbox</button>
+      <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="compose">Compose</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sent">Sent</button>
+    </nav>
+
+    <main class="main">
+      <!-- Inbox -->
+      <section class="panel" id="panelInbox" role="tabpanel" hidden>
+        <div class="panel-head">
+          <p class="panel-count" id="inboxCount"></p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshInbox">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div class="list-wrap">
+          <p class="list-empty" id="inboxEmpty">Configure your API key in Settings to get started.</p>
+          <ul class="email-list" id="inboxList"></ul>
+          <button type="button" class="btn btn-ghost btn-load" id="btnLoadMoreInbox" hidden>Load more</button>
+        </div>
+      </section>
+
+      <!-- Compose -->
+      <section class="panel active" id="panelCompose" role="tabpanel">
+        <form id="formSend" class="form-send" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="from">From</label>
+              <input type="text" id="from" name="from" placeholder="Acme &lt;noreply@example.com&gt;" required />
+            </div>
+            <div class="field">
+              <label for="to">To</label>
+              <input type="text" id="to" name="to" placeholder="recipient@example.com (comma-separated)" required />
+            </div>
+            <div class="field-row">
+              <div class="field field-half">
+                <label for="cc">CC <span class="label-hint">optional</span></label>
+                <input type="text" id="cc" name="cc" placeholder="cc@example.com" />
+              </div>
+              <div class="field field-half">
+                <label for="replyTo">Reply-To <span class="label-hint">optional</span></label>
+                <input type="text" id="replyTo" name="replyTo" placeholder="reply@example.com" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Subject" required />
+            </div>
+            <div class="field">
+              <div class="field-label-row">
+                <label for="html">Body</label>
+                <div class="toggle-group">
+                  <button type="button" class="toggle active" data-mode="html">HTML</button>
+                  <button type="button" class="toggle" data-mode="text">Plain text</button>
+                </div>
+              </div>
+              <textarea id="html" name="html" rows="8" placeholder="<p>Hello world</p>"></textarea>
+              <textarea id="text" name="text" rows="8" placeholder="Hello world" hidden></textarea>
+            </div>
+          </div>
+          <div class="form-footer">
+            <button type="submit" class="btn btn-primary" id="btnSend">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+              Send
+            </button>
+            <span class="form-status" id="sendStatus"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Sent list -->
+      <section class="panel" id="panelSent" role="tabpanel" hidden>
+        <div class="panel-head">
+          <p class="panel-count" id="sentCount"></p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnRefresh">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+            Refresh
+          </button>
+        </div>
+        <div class="list-wrap">
+          <p class="list-empty" id="listEmpty">Configure your API key in Settings to get started.</p>
+          <ul class="email-list" id="emailList"></ul>
+          <button type="button" class="btn btn-ghost btn-load" id="btnLoadMore" hidden>Load more</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Settings drawer -->
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h2>Settings</h2>
+          <button type="button" class="btn btn-ghost btn-icon btn-close" id="btnCloseDrawer" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div class="drawer-section">
+            <h3>API key</h3>
+            <p class="hint">Stored in your browser only. Get one at <a href="https://resend.com/api-keys" target="_blank" rel="noopener">resend.com/api-keys</a>.</p>
+            <div class="field">
+              <div class="input-group">
+                <input type="password" id="apiKey" name="apiKey" placeholder="re_xxxxxxxxx" autocomplete="off" />
+                <button type="button" class="btn btn-ghost btn-icon btn-toggle-vis" id="btnToggleKey" aria-label="Show key" title="Show key">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="field-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnSaveKey">Save</button>
+              <span class="form-status" id="keyStatus"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Email detail modal -->
+    <aside class="modal" id="modal" aria-hidden="true" role="dialog" aria-labelledby="modalSubject">
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalSubject">Email</h2>
+          <button type="button" class="btn btn-ghost btn-icon btn-close" id="btnCloseModal" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </aside>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
